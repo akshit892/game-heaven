@@ -1,0 +1,1220 @@
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --epic-bg: #18181c;
+    --epic-bg-dark: #121212;
+    --epic-card: #23232b;
+    --epic-text: #fff;
+    --epic-text-secondary: #b0b3c6;
+    --epic-accent: #339af0;
+    --epic-accent-hover: #1c7ed6;
+    --epic-danger: #ff1744;
+    --epic-success: #51cf66;
+    --epic-border: #23232b;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #000000 0%, #000000 75%, #4ea8de 100%);
+    margin: 0;
+    padding: 0;
+    color: var(--epic-text);
+}
+
+header, footer {
+    background: var(--epic-bg-dark);
+    color: var(--epic-text);
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--epic-card);
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+}
+.nav-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+.site-title {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--epic-accent);
+    letter-spacing: 2px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+.site-title .heaven {
+    color: var(--epic-text);
+}
+.site-title, .site-title .heaven {
+    border-bottom: none !important;
+    text-decoration: none !important;
+}
+.nav-center {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex: 1;
+}
+.nav-left, .nav-right {
+    flex-shrink: 0;
+}
+.nav-center a {
+    font-size: 1.3em;
+    color: var(--epic-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    min-width: 80px;
+    display: inline-block;
+    text-align: center;
+}
+.nav-center a:hover {
+    color: var(--epic-accent);
+    border-bottom: 2px solid var(--epic-accent);
+    transform: scale(1.3);
+    z-index: 1;
+}
+.nav-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.btn, .btn-small {
+    display: inline-block;
+    background: var(--epic-accent);
+    color: var(--epic-text);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 24px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 14px;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 1px;
+    box-shadow: none;
+    border: 2px solid transparent;
+}
+.btn:hover, .btn-small:hover {
+    background: var(--epic-accent-hover);
+    color: var(--epic-text);
+    border: 2px solid var(--epic-accent-hover);
+}
+.btn-small {
+    padding: 8px 20px;
+    font-size: 1em;
+    margin-top: 8px;
+}
+.btn-small:hover, .btn:hover {
+    transform: scale(1.13);
+    transition: transform 0.18s, background 0.2s, color 0.2s;
+}
+
+main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 40px 0;
+    border-radius: 0;
+    min-height: calc(100vh - 80px); /* Adjust 80px if your footer is taller/shorter */
+    display: block;
+}
+
+h1, h2, h3 {
+    color: var(--epic-text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: 900;
+    margin-bottom: 12px;
+    text-shadow: none;
+}
+
+.hero {
+    position: relative;
+    min-height: 420px;
+    padding: 120px 0 100px 0;
+    overflow: hidden;
+}
+.hero-slideshow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+}
+.hero-slideshow .slide {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.7s;
+}
+.hero-slideshow .slide.active {
+    opacity: 0.25;
+    z-index: 2;
+}
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 16px;
+    color: var(--epic-text);
+}
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 22px;
+    color: var(--epic-text-secondary);
+}
+
+.featured {
+    margin-top: 32px;
+}
+.featured-games {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    justify-items: center;
+    margin-top: 24px;
+}
+@media (max-width: 1000px) {
+    .featured-games {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .featured-games {
+        grid-template-columns: 1fr;
+    }
+}
+.game-card {
+    background: var(--epic-card);
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 24px 18px 18px 18px;
+    width: 260px;
+    text-align: center;
+    transition: border 0.2s, transform 0.2s;
+    border: 2px solid var(--epic-bg-dark);
+}
+.game-card img {
+    width: 220px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+.game-card h3 {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: var(--epic-text);
+    margin: 12px 0 8px 0;
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s, text-decoration 0.2s;
+    display: inline-block;
+    cursor: pointer;
+}
+.game-card h3:hover {
+    color: var(--epic-accent);
+    transform: scale(1.13);
+    text-decoration: none;
+}
+.game-card p {
+    color: var(--epic-text-secondary);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+.game-card:hover {
+    border: 2px solid var(--epic-accent);
+    transform: translateY(-4px) scale(1.03);
+}
+
+.price {
+    color: var(--epic-accent);
+    font-weight: bold;
+}
+
+footer {
+    width: 100%;
+    position: relative;
+    bottom: 0;
+    left: 0;
+    margin-top: 36px;
+    font-size: 1em;
+    background: var(--epic-bg-dark);
+    color: var(--epic-text-secondary);
+    border-top: 1.5px solid var(--epic-card);
+}
+
+/* Error, warning, and info */
+.error {
+    color: var(--epic-danger);
+    background: #2a0a0a;
+    border: 1px solid var(--epic-danger);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 16px;
+}
+.success {
+    color: var(--epic-success);
+    background: var(--epic-bg-dark);
+    border: 1px solid var(--epic-success);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 16px;
+}
+.info {
+    color: var(--epic-accent);
+    background: var(--epic-bg);
+    border: 1px solid var(--epic-accent);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 16px;
+}
+
+.main-gray {
+    color: var(--epic-text-secondary);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: none;
+    background: #000;
+    padding: 0 18px;
+    border-radius: 8px;
+    display: inline-block;
+    border: 2px solid #4ea8de;
+}
+
+.big-welcome {
+    font-size: 3.5em;
+    font-weight: 900;
+    margin-bottom: 18px;
+    letter-spacing: 1.5px;
+}
+.blue-text {
+    color: #2196f3;
+}
+@media (max-width: 700px) {
+    .big-welcome {
+        font-size: 2.1em;
+    }
+}
+
+@media (max-width: 800px) {
+    main {
+        padding: 14px 4px;
+    }
+    .main-nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 4px;
+    }
+    .nav-center {
+        gap: 10px;
+    }
+    .nav-right {
+        gap: 8px;
+    }
+    .featured-games {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+    }
+    .game-card {
+        width: 98%;
+    }
+    .hero-content h1 {
+        font-size: 2.1em;
+    }
+}
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.login-container {
+    background: var(--epic-card);
+    padding: 36px 32px 28px 32px;
+    border-radius: 16px;
+    box-shadow: none;
+    max-width: 350px;
+    width: 100%;
+    margin: 0 auto;
+}
+.login-container h2 {
+    color: var(--epic-text);
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 2em;
+    font-weight: 800;
+}
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.login-form label {
+    color: var(--epic-text-secondary);
+    font-size: 1em;
+    margin-bottom: 4px;
+}
+.login-form input[type="text"],
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0 18px 0;
+    border: 1.5px solid var(--epic-accent);
+    border-radius: 8px;
+    background: var(--epic-bg-dark);
+    color: var(--epic-text);
+    font-size: 1.08em;
+    transition: border 0.18s, background 0.18s;
+    box-sizing: border-box;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    border: 1.5px solid var(--epic-accent-hover);
+    background: #23232b;
+    outline: none;
+}
+
+.remember-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 12px 0;
+}
+
+.remember-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--epic-accent);
+    cursor: pointer;
+}
+
+.remember-container label {
+    color: var(--epic-text-secondary);
+    font-size: 1em;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+.login-form .btn {
+    margin-top: 10px;
+    width: 100%;
+}
+.featured-title {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 24px;
+    font-size: 2.5em;
+    font-weight: 900;
+    color: #2196f3;
+    letter-spacing: 1.5px;
+}
+.register-link {
+    text-align: center;
+    margin-top: 18px;
+    color: var(--epic-text-secondary);
+}
+.register-link a {
+    color: #2196f3;
+    text-decoration: underline;
+} 
+
+.featured-games .game-card {
+    width: 320px;
+    padding: 32px 22px 24px 22px;
+}
+.featured-games .game-card img {
+    width: 270px;
+    height: 150px;
+} 
+
+.allgames-title {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 24px;
+    font-size: 2.3em;
+    font-weight: 900;
+    color: #2196f3;
+    letter-spacing: 1.5px;
+} 
+
+.game-card {
+    width: 300px;
+    padding: 28px 20px 20px 20px;
+}
+.game-card img {
+    width: 320px;
+    height: 180px;
+} 
+.buy-btn {
+    display: inline-block;
+    background: #2196f3;
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 24px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 14px;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 1px;
+}
+.buy-btn:hover {
+    background: #1769aa;
+    color: #fff;
+} 
+
+.featured-games-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+}
+.featured-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+@media (max-width: 900px) {
+    .featured-games-group {
+        flex-direction: column;
+        align-items: center;
+    }
+    .featured-group {
+        flex-direction: row;
+        gap: 16px;
+    }
+} 
+
+.register-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.register-container {
+    background: var(--epic-card);
+    padding: 36px 32px 28px 32px;
+    border-radius: 16px;
+    box-shadow: none;
+    max-width: 350px;
+    width: 100%;
+    margin: 0 auto;
+}
+.register-container h2 {
+    color: var(--epic-text);
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 2em;
+    font-weight: 800;
+}
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.register-form label {
+    color: var(--epic-text-secondary);
+    font-size: 1em;
+    margin-bottom: 4px;
+}
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--epic-bg-dark);
+    background: #181c24;
+    color: var(--epic-text);
+    font-size: 1em;
+    outline: none;
+    margin-bottom: 8px;
+    transition: border 0.2s;
+}
+.register-form input[type="text"]:focus,
+.register-form input[type="email"]:focus,
+.register-form input[type="password"]:focus {
+    border: 1.5px solid #2196f3;
+}
+.register-form .btn {
+    margin-top: 10px;
+    width: 100%;
+} 
+
+.contact-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.contact-container {
+    background: var(--epic-card);
+    padding: 36px 32px 28px 32px;
+    border-radius: 16px;
+    box-shadow: none;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+}
+.contact-container h2 {
+    color: var(--epic-text);
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 2em;
+    font-weight: 800;
+}
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.contact-form label {
+    color: var(--epic-text-secondary);
+    font-size: 1em;
+    margin-bottom: 4px;
+}
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--epic-bg-dark);
+    background: #181c24;
+    color: var(--epic-text);
+    font-size: 1em;
+    outline: none;
+    margin-bottom: 8px;
+    transition: border 0.2s;
+    resize: none;
+}
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border: 1.5px solid #2196f3;
+}
+.contact-form .btn {
+    margin-top: 10px;
+    width: 100%;
+} 
+
+.feedback-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.feedback-container {
+    background: var(--epic-card);
+    padding: 36px 32px 28px 32px;
+    border-radius: 16px;
+    box-shadow: none;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+}
+.feedback-container h2 {
+    color: var(--epic-text);
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 2em;
+    font-weight: 800;
+}
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.feedback-form label {
+    color: var(--epic-text-secondary);
+    font-size: 1em;
+    margin-bottom: 4px;
+}
+.feedback-form input[type="text"],
+.feedback-form input[type="email"],
+.feedback-form textarea {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--epic-bg-dark);
+    background: #181c24;
+    color: var(--epic-text);
+    font-size: 1em;
+    outline: none;
+    margin-bottom: 8px;
+    transition: border 0.2s;
+    resize: none;
+}
+.feedback-form input[type="text"]:focus,
+.feedback-form input[type="email"]:focus,
+.feedback-form textarea:focus {
+    border: 1.5px solid #2196f3;
+}
+.feedback-form .btn {
+    margin-top: 10px;
+    width: 100%;
+} 
+
+
+.about-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.about-container {
+    background: var(--epic-card);
+    padding: 40px 36px 32px 36px;
+    border-radius: 16px;
+    box-shadow: none;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+.about-container h2 {
+    color: var(--epic-text);
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 2.2em;
+    font-weight: 900;
+}
+.about-lead {
+    color: var(--epic-text-secondary);
+    font-size: 1.2em;
+    margin-bottom: 18px;
+    text-align: center;
+}
+.about-container h3 {
+    color: #2196f3;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    font-size: 1.15em;
+    font-weight: 700;
+}
+.about-team {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+    text-align: center;
+}
+.about-team li {
+    margin-bottom: 6px;
+    color: var(--epic-text);
+    font-size: 1.08em;
+}
+.about-thanks {
+    color: var(--epic-accent);
+    text-align: center;
+    margin-top: 18px;
+    font-weight: 600;
+} 
+
+.terms-section, .privacy-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+.terms-container, .privacy-container {
+    background: var(--epic-card);
+    padding: 40px 36px 32px 36px;
+    border-radius: 16px;
+    box-shadow: none;
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+}
+.terms-container h2, .privacy-container h2 {
+    color: var(--epic-text);
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 2.2em;
+    font-weight: 900;
+}
+.terms-container h3, .privacy-container h3 {
+    color: #2196f3;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    font-size: 1.15em;
+    font-weight: 700;
+}
+.terms-container p, .privacy-container p {
+    color: var(--epic-text-secondary);
+    font-size: 1.08em;
+    margin-bottom: 12px;
+} 
+
+.game-details-banner {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 32px auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px 0 rgba(0,0,0,0.35);
+    background: #18181c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.game-details-banner img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 18px;
+    background: #23232b;
+} 
+
+.game-details-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center;
+    text-align: center !important;
+    width: 100%;
+    gap: 10px;
+}
+.game-details-info > * {
+    align-self: center !important;
+    text-align: center !important;
+}
+.game-details-info h1 {
+    font-size: 2.6em;
+    font-weight: 900;
+    color: var(--epic-accent);
+    margin-bottom: 10px;
+    text-decoration: none;
+    transition: none;
+    display: inline-block;
+    cursor: default;
+}
+.game-details-info h1:hover {
+    color: var(--epic-accent);
+    transform: none;
+    text-decoration: none;
+}
+.game-details-info .buy-btn {
+    transition: background 0.2s, color 0.2s, transform 0.18s;
+}
+.game-details-info .buy-btn:hover {
+    background: var(--epic-accent-hover);
+    color: var(--epic-text);
+    transform: scale(1.13);
+} 
+.game-details-info .game-details-meta {
+    font-size: 1.30em;
+    color: var(--epic-text-secondary);
+    margin-bottom: 10px;
+} 
+.game-details-info .game-details-price {
+    font-size: 1.30em;
+    color: var(--epic-accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.game-details-info .game-details-desc {
+    font-size: 1.25em;
+    color: var(--epic-text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.6;
+} 
+
+.back-arrow-btn {
+    display: inline-block;
+    position: relative;
+    top: 18px;
+    left: 0;
+    margin: 0 0 24px 18px;
+    padding: 8px 22px 8px 16px;
+    font-size: 1.08em;
+    font-weight: 600;
+    color: var(--epic-accent);
+    background: transparent;
+    border: none;
+    border-radius: 18px;
+    text-decoration: none;
+    transition: color 0.18s, background 0.18s, transform 0.18s;
+    cursor: pointer;
+    z-index: 2;
+}
+.back-arrow-btn:hover {
+    color: var(--epic-accent-hover);
+    background: #23232b;
+    transform: translateX(-4px) scale(1.08);
+    text-decoration: none;
+} 
+
+.footer-links-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 18px 0 8px 0;
+}
+.footer-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 2px;
+}
+.footer-link {
+    color: var(--epic-text-secondary);
+    font-size: 0.98em;
+    text-decoration: none;
+    transition: color 0.18s, border-bottom 0.18s;
+    padding: 2px 8px;
+    border-bottom: 2px solid transparent;
+    text-align: center;
+}
+.footer-link:hover {
+    color: var(--epic-accent);
+    border-bottom: 2px solid var(--epic-accent);
+}
+.footer-links-row .footer-link:not(:last-child)::after {
+    content: " |";
+    color: var(--epic-text-secondary);
+    opacity: 0.7;
+    margin-left: 6px;
+    margin-right: 2px;
+    font-weight: 400;
+}
+/* Remove old left/right footer columns if present */
+.footer-row, .footer-left, .footer-right {
+    display: none !important;
+} 
+
+.legal-center {
+    text-align: center;
+    margin: 0 auto;
+    max-width: 900px;
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+} 
+
+.footer-columns-center {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 60px;
+    margin: 18px 0 8px 0;
+    padding-right: 36px;
+}
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+.footer-columns-center .footer-col:last-child {
+    align-items: flex-end;
+}
+.footer-link {
+    color: var(--epic-text-secondary);
+    font-size: 0.98em;
+    text-decoration: none;
+    transition: color 0.18s, border-bottom 0.18s;
+    padding: 2px 8px;
+    border-bottom: 2px solid transparent;
+    text-align: center;
+}
+.footer-link:hover {
+    color: var(--epic-accent);
+    border-bottom: 2px solid var(--epic-accent);
+}
+.footer-links-row .footer-link:not(:last-child)::after {
+    content: " |";
+    color: var(--epic-text-secondary);
+    opacity: 0.7;
+    margin-left: 6px;
+    margin-right: 2px;
+    font-weight: 400;
+} 
+
+.login-form input[type="email"],
+.login-form input[type="email"]:-webkit-autofill {
+    background: var(--epic-bg-dark) !important;
+    color: var(--epic-text) !important;
+    border: 1.5px solid var(--epic-accent) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--epic-bg-dark) inset !important;
+    box-shadow: 0 0 0 1000px var(--epic-bg-dark) inset !important;
+    -webkit-text-fill-color: var(--epic-text) !important;
+} 
+
+.logout {
+    background-color: #00bcd4;
+    color: white;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.logout:hover {
+    background-color: #0288d1;
+}
+
+/* Buy Now page styles */
+.buy-section {
+    min-height: 70vh;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.buy-container {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    color: var(--epic-text);
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.buy-container h2 {
+    color: var(--epic-accent);
+    margin-bottom: 16px;
+    font-size: 2.2em;
+    font-weight: 800;
+}
+
+.buy-container p {
+    font-size: 1.2em;
+    margin-bottom: 18px;
+    color: var(--epic-text);
+}
+
+.buy-container label {
+    display: block;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: var(--epic-text-secondary);
+}
+
+.buy-container select {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--epic-border);
+    background: var(--epic-bg);
+    color: var(--epic-text);
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.buy-container button {
+    background: var(--epic-accent);
+    color: var(--epic-text);
+    border: none;
+    padding: 14px 45px;
+    font-size: 1.2em;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 24px;
+    transition: background 0.2s, transform 0.2s, letter-spacing 0.2s;
+    margin-top: 18px;
+    letter-spacing: 1px;
+}
+
+.buy-container button:hover {
+    background: var(--epic-accent-hover);
+    transform: scale(1.07);
+    letter-spacing: 1.5px;
+}
+
+/* Game image styling for buy page */
+.buy-container .game-image {
+    margin-bottom: 24px;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 24px auto;
+}
+
+.buy-container .game-image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--epic-border);
+    display: block;
+    margin: 0 auto;
+}
+
+/* Game info styling */
+.buy-container .game-info {
+    text-align: left;
+    margin-bottom: 32px;
+    background: var(--epic-card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--epic-border);
+}
+
+.buy-container .game-info p {
+    margin-bottom: 12px;
+    font-size: 1.1em;
+    line-height: 1.4;
+}
+
+.buy-container .game-info p strong {
+    color: var(--epic-accent);
+    font-weight: 700;
+    display: inline-block;
+    min-width: 120px;
+}
+
+/* Buy form styling */
+.buy-container .buy-form {
+    text-align: center;
+    background: var(--epic-bg);
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid var(--epic-border);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .buy-container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .buy-container .game-image img {
+        max-width: 100%;
+        height: 180px;
+    }
+    
+    .buy-container .game-info {
+        padding: 15px;
+    }
+    
+    .buy-container .buy-form {
+        padding: 15px;
+    }
+}
+
+/* Library page styles */
+.library-section {
+    padding: 60px 20px;
+    min-height: 80vh;
+}
+
+.library-section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--epic-accent);
+    font-weight: 900;
+}
+
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.library-game-card {
+    background: var(--epic-card);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    border: 2px solid var(--epic-border);
+}
+
+.library-game-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--epic-accent);
+}
+
+.library-game-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: var(--epic-bg-dark);
+}
+
+.library-game-card h3 {
+    margin: 20px 15px 10px;
+    font-size: 1.3em;
+    color: var(--epic-text);
+    font-weight: 700;
+}
+
+.library-game-card p {
+    font-size: 1em;
+    margin: 8px 15px;
+    color: var(--epic-text-secondary);
+    font-weight: 500;
+}
+
+.library-game-card p:last-child {
+    margin-bottom: 20px;
+}
+
+.no-games {
+    text-align: center;
+    color: var(--epic-text-secondary);
+    font-size: 1.3em;
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    background: var(--epic-card);
+    border-radius: 12px;
+    margin: 20px;
+}
+
+@media (max-width: 768px) {
+    .game-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+    }
+    
+    .library-section h2 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+    
+    .library-game-card {
+        margin: 0 10px;
+    }
+}
